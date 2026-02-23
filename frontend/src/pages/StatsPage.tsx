@@ -41,10 +41,10 @@ export default function StatsPage() {
 
   const categoryScores = currentStats
     ? [
-        { name: 'Health', score: currentStats.healthScore },
-        { name: 'Food', score: currentStats.foodScore },
-        { name: 'Mind & Soul', score: currentStats.mindSoulScore },
-        { name: 'Relationships', score: currentStats.relationshipsScore },
+        { name: 'HEALTH' as const, score: currentStats.healthScore },
+        { name: 'FOOD' as const, score: currentStats.foodScore },
+        { name: 'MIND_SOUL' as const, score: currentStats.mindSoulScore },
+        { name: 'RELATIONSHIPS' as const, score: currentStats.relationshipsScore },
       ]
     : []
 

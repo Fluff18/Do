@@ -1,6 +1,6 @@
 // ─── Domain types ────────────────────────────────────────────────────────────
 
-export type CategoryName = 'Health' | 'Food' | 'Mind & Soul' | 'Relationships'
+export type CategoryName = 'HEALTH' | 'FOOD' | 'MIND_SOUL' | 'RELATIONSHIPS'
 
 export interface User {
   id: string
@@ -68,10 +68,10 @@ export interface CategoryMeta {
 }
 
 export const CATEGORIES: CategoryMeta[] = [
-  { name: 'Health', label: 'Health', color: '#22C55E', bg: 'rgba(34,197,94,0.12)', icon: '💚' },
-  { name: 'Food', label: 'Food', color: '#F97316', bg: 'rgba(249,115,22,0.12)', icon: '🍊' },
-  { name: 'Mind & Soul', label: 'Mind & Soul', color: '#A855F7', bg: 'rgba(168,85,247,0.12)', icon: '🔮' },
-  { name: 'Relationships', label: 'Relationships', color: '#EF4444', bg: 'rgba(239,68,68,0.12)', icon: '❤️' },
+  { name: 'HEALTH', label: 'Health', color: '#22C55E', bg: 'rgba(34,197,94,0.12)', icon: '💚' },
+  { name: 'FOOD', label: 'Food', color: '#F97316', bg: 'rgba(249,115,22,0.12)', icon: '🍊' },
+  { name: 'MIND_SOUL', label: 'Mind & Soul', color: '#A855F7', bg: 'rgba(168,85,247,0.12)', icon: '🔮' },
+  { name: 'RELATIONSHIPS', label: 'Relationships', color: '#EF4444', bg: 'rgba(239,68,68,0.12)', icon: '❤️' },
 ]
 
 export function getCategoryMeta(name: CategoryName): CategoryMeta {
