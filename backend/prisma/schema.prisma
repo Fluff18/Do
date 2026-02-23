@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  createdAt    DateTime      @default(now())
+  categories   Category[]
+  weeklyStats  WeeklyStats[]
+}
+
+model Category {
+  id             String          @id @default(cuid())
+  name           String          // HEALTH | FOOD | MIND_SOUL | RELATIONSHIPS
+  userId         String
+  createdAt      DateTime        @default(now())
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks          Task[]
+  customSubtasks CustomSubtask[]
+
+  @@unique([userId, name])
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  categoryId  String
+  weekNumber  Int
+  year        Int
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+  order       Int
+  createdAt   DateTime  @default(now())
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([categoryId, weekNumber, year])
+}
+
+model CustomSubtask {
+  id         String   @id @default(cuid())
+  title      String
+  categoryId String
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+}
+
+model WeeklyStats {
+  id                  String   @id @default(cuid())
+  userId              String
+  weekNumber          Int
+  year                Int
+  healthScore         Float    @default(0)
+  foodScore           Float    @default(0)
+  mindSoulScore       Float    @default(0)
+  relationshipsScore  Float    @default(0)
+  overallScore        Float    @default(0)
+  createdAt           DateTime @default(now())
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, weekNumber, year])
+  @@index([userId, year])
+}
